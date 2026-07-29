@@ -1,15 +1,14 @@
 // Shared helpers for rendering a user's avatar consistently wherever their
 // name appears. Keeps initials + fallback colour logic in one place.
 
+// Steps of the single brand accent rather than a rainbow of hues, so avatars
+// stay individually recognisable without adding colors to the system.
 const AVATAR_PALETTE = [
-    'bg-violet-500/15 text-violet-700',
-    'bg-sky-500/15 text-sky-700',
-    'bg-emerald-500/15 text-emerald-700',
-    'bg-amber-500/15 text-amber-700',
-    'bg-rose-500/15 text-rose-700',
-    'bg-indigo-500/15 text-indigo-700',
-    'bg-teal-500/15 text-teal-700',
-    'bg-fuchsia-500/15 text-fuchsia-700',
+    'bg-primary/10 text-primary',
+    'bg-primary/20 text-primary',
+    'bg-primary/30 text-primary',
+    'bg-primary text-primary-foreground',
+    'bg-muted text-muted-foreground',
 ];
 
 /**

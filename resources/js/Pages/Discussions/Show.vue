@@ -55,7 +55,7 @@ onUnmounted(() => {
                 <UserAvatar :user="discussion.author" class="size-10" />
                 <div>
                     <h1 class="text-xl font-semibold">{{ discussion.title }}</h1>
-                    <p class="text-sm text-gray-500">by {{ discussion.author.name }}</p>
+                    <p class="text-sm text-muted-foreground">by {{ discussion.author.name }}</p>
                     <p class="mt-2 whitespace-pre-line">{{ discussion.body }}</p>
                 </div>
             </div>
@@ -73,9 +73,9 @@ onUnmounted(() => {
 
             <form v-if="!discussion.is_locked" class="mt-6" @submit.prevent="submit">
                 <textarea v-model="form.body" rows="3" class="w-full rounded border p-2" placeholder="Write a reply…" />
-                <button type="submit" class="mt-2 rounded bg-amber-500 px-3 py-1.5 text-white hover:bg-amber-600" :disabled="form.processing">Reply</button>
+                <button type="submit" class="mt-2 rounded bg-primary px-3 py-1.5 text-primary-foreground hover:bg-primary/90" :disabled="form.processing">Reply</button>
             </form>
-            <p v-else class="mt-6 rounded bg-gray-100 p-3 text-sm text-gray-500">This discussion is locked.</p>
+            <p v-else class="mt-6 rounded bg-muted p-3 text-sm text-muted-foreground">This discussion is locked.</p>
         </div>
     </AuthenticatedLayout>
 </template>

@@ -23,11 +23,11 @@ const submit = () => form.post(route('discussion-replies.store', props.discussio
             <UserAvatar :user="reply.author" class="size-7" />
             <div class="flex-1">
                 <p class="text-sm"><span class="font-medium">{{ reply.author.name }}</span></p>
-                <p class="text-sm text-gray-700">{{ reply.body }}</p>
-                <button v-if="!locked" class="text-xs text-amber-600" @click="replying = !replying">Reply</button>
+                <p class="text-sm text-foreground">{{ reply.body }}</p>
+                <button v-if="!locked" class="text-xs text-primary" @click="replying = !replying">Reply</button>
                 <form v-if="replying" class="mt-2" @submit.prevent="submit">
                     <textarea v-model="form.body" rows="2" class="w-full rounded border p-2 text-sm" placeholder="Reply…" />
-                    <button type="submit" class="mt-1 rounded bg-amber-500 px-2 py-1 text-xs text-white" :disabled="form.processing">Post</button>
+                    <button type="submit" class="mt-1 rounded bg-primary px-2 py-1 text-xs text-primary-foreground" :disabled="form.processing">Post</button>
                 </form>
             </div>
         </div>

@@ -87,7 +87,7 @@ onUnmounted(() => {
                 >
                     <p
                         class="max-w-[75%] rounded-lg px-3 py-2 text-sm"
-                        :class="m.sender.id === currentUserId ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-900'"
+                        :class="m.sender.id === currentUserId ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground'"
                     >
                         {{ m.body }}
                     </p>
@@ -103,7 +103,7 @@ onUnmounted(() => {
 
             <form class="mt-4 flex gap-2" @submit.prevent="submit">
                 <input v-model="form.body" type="text" placeholder="Type a message…" class="flex-1 rounded border p-2" />
-                <button type="submit" class="rounded bg-amber-500 px-4 py-2 text-white hover:bg-amber-600" :disabled="form.processing">Send</button>
+                <button type="submit" class="rounded bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90" :disabled="form.processing">Send</button>
             </form>
         </div>
     </AuthenticatedLayout>

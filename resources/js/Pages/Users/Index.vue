@@ -58,7 +58,7 @@ const resendInvite = (row) => {
 
         <PageHeader title="Users" subtitle="Create and manage instructor and student accounts.">
             <template #actions>
-                <Button as-child class="bg-rose-600 text-white hover:bg-rose-700">
+                <Button as-child>
                     <Link :href="route('users.create')">
                         <Plus class="size-4" />
                         New user
@@ -75,7 +75,7 @@ const resendInvite = (row) => {
             v-if="users.total === 0"
             class="rounded-2xl border border-dashed bg-card p-12 text-center"
         >
-            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-rose-500/15 text-rose-600">
+            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <UsersRound class="size-6" />
             </div>
             <p class="mt-4 font-medium text-foreground">No users yet</p>
@@ -106,7 +106,7 @@ const resendInvite = (row) => {
                         <TableCell>
                             <span
                                 class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium"
-                                :class="row.status === 'Active' ? 'bg-emerald-500/10 text-emerald-700' : 'bg-amber-500/10 text-amber-700'"
+                                :class="row.status === 'Active' ? 'bg-success/12 text-success' : 'bg-primary/10 text-primary'"
                             >
                                 {{ row.status }}
                             </span>

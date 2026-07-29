@@ -81,7 +81,7 @@ const remove = async (student) => {
                     />
                     <Button
                         type="button"
-                        class="bg-amber-500 text-white hover:bg-amber-600"
+                        class="bg-primary text-primary-foreground hover:bg-primary/90"
                         :disabled="! selected_student || form.processing"
                         @click="enroll"
                     >
@@ -101,7 +101,7 @@ const remove = async (student) => {
             v-if="students.total === 0"
             class="rounded-2xl border border-dashed bg-card p-12 text-center"
         >
-            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600">
+            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Users class="size-6" />
             </div>
             <p class="mt-4 font-medium text-foreground">No students enrolled yet</p>
@@ -137,7 +137,7 @@ const remove = async (student) => {
                                 type="button"
                                 variant="ghost"
                                 size="sm"
-                                class="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                                class="text-destructive hover:bg-destructive/10 hover:text-destructive"
                                 @click="remove(student)"
                             >
                                 Remove

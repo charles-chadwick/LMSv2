@@ -19,12 +19,12 @@ defineProps({
                         <UserAvatar :user="c.other" class="size-10" />
                         <div class="min-w-0 flex-1">
                             <p class="font-medium">{{ c.other.name }}</p>
-                            <p class="truncate text-sm text-gray-500">{{ c.last_message ?? 'No messages yet' }}</p>
+                            <p class="truncate text-sm text-muted-foreground">{{ c.last_message ?? 'No messages yet' }}</p>
                         </div>
-                        <span v-if="c.unread_count > 0" class="rounded-full bg-red-500 px-2 text-xs text-white">{{ c.unread_count }}</span>
+                        <span v-if="c.unread_count > 0" class="rounded-full bg-destructive px-2 text-xs text-destructive-foreground">{{ c.unread_count }}</span>
                     </Link>
                 </li>
-                <li v-if="conversations.length === 0" class="py-6 text-center text-gray-500">No conversations yet.</li>
+                <li v-if="conversations.length === 0" class="py-6 text-center text-muted-foreground">No conversations yet.</li>
             </ul>
         </div>
     </AuthenticatedLayout>

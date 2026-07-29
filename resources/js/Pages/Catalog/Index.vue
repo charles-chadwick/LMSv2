@@ -41,27 +41,27 @@ defineProps({
             v-if="courses.total === 0"
             class="rounded-2xl border border-dashed bg-card p-12 text-center"
         >
-            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600">
+            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Compass class="size-6" />
             </div>
             <p class="mt-4 font-medium text-foreground">No published courses yet</p>
             <p class="mt-1 text-sm text-muted-foreground">Check back soon — new courses are on the way.</p>
         </div>
 
-        <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div v-else class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <Link
                 v-for="course in courses.data"
                 :key="course.id"
                 :href="route('catalog.show', course.slug)"
-                class="group relative flex flex-col overflow-hidden rounded-2xl border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                class="group relative flex flex-col overflow-hidden rounded-2xl border bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
             >
-                <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 opacity-0 transition-opacity group-hover:opacity-100" />
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary opacity-0 transition-opacity group-hover:opacity-100" />
 
                 <div class="mb-3 flex items-center justify-between gap-2">
                     <LevelBadge :level="course.level" />
                     <span
                         v-if="course.is_enrolled"
-                        class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600"
+                        class="inline-flex items-center gap-1 text-xs font-semibold text-success"
                     >
                         <CircleCheckBig class="size-3.5" />
                         Enrolled
@@ -79,7 +79,7 @@ defineProps({
                         size="sm"
                         name-class="text-xs font-medium text-muted-foreground"
                     />
-                    <ArrowUpRight class="size-4 text-emerald-600 opacity-0 transition-opacity group-hover:opacity-100" />
+                    <ArrowUpRight class="size-4 text-primary opacity-0 transition-opacity group-hover:opacity-100" />
                 </div>
             </Link>
         </div>

@@ -8,14 +8,15 @@ const props = defineProps({
     },
 });
 
-// Full static class strings per level so Tailwind v4 keeps them.
+// Levels are ordinal, so they ramp in intensity of the single brand accent
+// rather than switching hue. Full static class strings so Tailwind v4 keeps them.
 const STYLES = {
-    Beginner: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/25',
-    Intermediate: 'bg-sky-500/12 text-sky-700 ring-sky-500/25',
-    Advanced: 'bg-violet-500/12 text-violet-700 ring-violet-500/25',
+    Beginner: 'bg-muted text-muted-foreground ring-border',
+    Intermediate: 'bg-primary/10 text-primary ring-primary/20',
+    Advanced: 'bg-primary text-primary-foreground ring-primary',
 };
 
-const fallback = 'bg-zinc-500/12 text-zinc-600 ring-zinc-500/20';
+const fallback = 'bg-muted text-muted-foreground ring-border';
 
 const classes = computed(() => STYLES[props.level] ?? fallback);
 </script>

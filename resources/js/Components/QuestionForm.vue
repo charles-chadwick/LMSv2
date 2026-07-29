@@ -144,7 +144,7 @@ const optionError = (index, field) => props.form.errors[`options.${index}.${fiel
                     :id="`option-correct-${index}`"
                     v-model="option.is_correct"
                     type="checkbox"
-                    class="mt-3 size-4 rounded border-input text-amber-600 focus:ring-amber-500"
+                    class="mt-3 size-4 rounded border-input text-primary focus:ring-ring"
                 />
                 <div class="grid flex-1 gap-1">
                     <Input

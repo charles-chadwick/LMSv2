@@ -69,7 +69,7 @@ const archive = (course) => {
             subtitle="Author curriculum, publish, and manage your rosters."
         >
             <template #actions>
-                <Button v-if="canCreate" as-child class="bg-amber-500 text-white hover:bg-amber-600">
+                <Button v-if="canCreate" as-child>
                     <Link :href="route('courses.create')">
                         <Plus class="size-4" />
                         New course
@@ -86,7 +86,7 @@ const archive = (course) => {
             v-if="courses.total === 0"
             class="rounded-2xl border border-dashed bg-card p-12 text-center"
         >
-            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600">
+            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <GraduationCap class="size-6" />
             </div>
             <p class="mt-4 font-medium text-foreground">No courses yet</p>

@@ -126,7 +126,7 @@ const hasAvatar = () => Boolean(props.profile.avatar_preview || props.profile.av
                             type="button"
                             variant="ghost"
                             size="sm"
-                            class="text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                            class="text-destructive hover:bg-destructive/10 hover:text-destructive"
                             @click="removeAvatar"
                         >
                             <Trash2 class="size-4" />
@@ -176,7 +176,7 @@ const hasAvatar = () => Boolean(props.profile.avatar_preview || props.profile.av
                             leave-active-class="transition ease-in duration-200"
                             leave-to-class="opacity-0"
                         >
-                            <p v-if="profileForm.recentlySuccessful" class="text-sm text-emerald-600">Saved.</p>
+                            <p v-if="profileForm.recentlySuccessful" class="text-sm text-success">Saved.</p>
                         </transition>
                     </div>
                 </form>
@@ -207,7 +207,7 @@ const hasAvatar = () => Boolean(props.profile.avatar_preview || props.profile.av
                             leave-active-class="transition ease-in duration-200"
                             leave-to-class="opacity-0"
                         >
-                            <p v-if="passwordForm.recentlySuccessful" class="text-sm text-emerald-600">Password updated.</p>
+                            <p v-if="passwordForm.recentlySuccessful" class="text-sm text-success">Password updated.</p>
                         </transition>
                     </div>
                 </form>

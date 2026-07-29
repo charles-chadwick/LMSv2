@@ -24,7 +24,7 @@ const submit = () => form.post(route('discussions.store', props.course.slug), {
             <form class="mb-6 space-y-2 rounded border p-4" @submit.prevent="submit">
                 <input v-model="form.title" type="text" placeholder="Question title" class="w-full rounded border p-2" />
                 <textarea v-model="form.body" placeholder="What's your question?" rows="3" class="w-full rounded border p-2" />
-                <button type="submit" class="rounded bg-amber-500 px-3 py-1.5 text-white hover:bg-amber-600" :disabled="form.processing">Ask</button>
+                <button type="submit" class="rounded bg-primary px-3 py-1.5 text-primary-foreground hover:bg-primary/90" :disabled="form.processing">Ask</button>
             </form>
 
             <ul class="divide-y">
@@ -32,13 +32,13 @@ const submit = () => form.post(route('discussions.store', props.course.slug), {
                     <UserAvatar :user="d.author" class="size-9" />
                     <div class="min-w-0 flex-1">
                         <Link :href="route('discussions.show', d.id)" class="font-medium hover:underline">
-                            <span v-if="d.is_pinned" class="mr-1 text-amber-600">📌</span>{{ d.title }}
-                            <span v-if="d.is_locked" class="ml-1 text-gray-400">🔒</span>
+                            <span v-if="d.is_pinned" class="mr-1 text-primary">📌</span>{{ d.title }}
+                            <span v-if="d.is_locked" class="ml-1 text-muted-foreground">🔒</span>
                         </Link>
-                        <p class="truncate text-sm text-gray-500">by {{ d.author.name }} · {{ d.replies_count }} replies</p>
+                        <p class="truncate text-sm text-muted-foreground">by {{ d.author.name }} · {{ d.replies_count }} replies</p>
                     </div>
                 </li>
-                <li v-if="discussions.data.length === 0" class="py-6 text-center text-gray-500">No discussions yet.</li>
+                <li v-if="discussions.data.length === 0" class="py-6 text-center text-muted-foreground">No discussions yet.</li>
             </ul>
 
             <Pagination :paginator="discussions" class="mt-4" />

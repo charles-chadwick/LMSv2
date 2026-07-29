@@ -43,7 +43,7 @@ const formatDate = (value) =>
 
         <PageHeader :title="`Tests — ${course.title}`" subtitle="Create and manage assessments for this course.">
             <template #actions>
-                <Button as-child class="bg-amber-500 text-white hover:bg-amber-600">
+                <Button as-child>
                     <Link :href="route('tests.create', course.slug)">
                         <Plus class="size-4" />
                         New test
@@ -56,7 +56,7 @@ const formatDate = (value) =>
             v-if="tests.length === 0"
             class="rounded-2xl border border-dashed bg-card p-12 text-center"
         >
-            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600">
+            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <ClipboardList class="size-6" />
             </div>
             <p class="mt-4 font-medium text-foreground">No tests yet</p>

@@ -39,7 +39,7 @@ const notificationLabel = (type) => {
         <div class="mx-auto max-w-2xl p-4">
             <div class="mb-4 flex items-center justify-between">
                 <h1 class="text-xl font-semibold">Notifications</h1>
-                <button class="text-sm text-amber-600" @click="markAllRead">Mark all read</button>
+                <button class="text-sm text-primary" @click="markAllRead">Mark all read</button>
             </div>
             <div class="mb-4">
                 <FilterBar :filters="filters" :filter-options="filterOptions" :searchable="false" />
@@ -48,9 +48,9 @@ const notificationLabel = (type) => {
             <ul class="divide-y">
                 <li v-for="n in notifications.data" :key="n.id" class="cursor-pointer py-3" :class="{ 'font-semibold': !n.read_at }" @click="openNotification(n)">
                     <p class="text-sm">{{ n.actor_name ?? n.sender_name }} · {{ notificationLabel(n.type) }}</p>
-                    <p class="text-sm text-gray-500">{{ n.excerpt }}</p>
+                    <p class="text-sm text-muted-foreground">{{ n.excerpt }}</p>
                 </li>
-                <li v-if="notifications.total === 0" class="py-6 text-center text-gray-500">No notifications match these filters.</li>
+                <li v-if="notifications.total === 0" class="py-6 text-center text-muted-foreground">No notifications match these filters.</li>
             </ul>
 
             <Pagination :paginator="notifications" />

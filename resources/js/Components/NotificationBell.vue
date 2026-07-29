@@ -24,6 +24,6 @@ onUnmounted(() => {
 <template>
     <Link :href="route('notifications.index')" class="relative inline-flex items-center" aria-label="Notifications">
         <Bell class="size-5" />
-        <span v-if="count > 0" class="absolute -right-2 -top-2 rounded-full bg-red-500 px-1.5 text-xs text-white">{{ count }}</span>
+        <span v-if="count > 0" class="absolute -right-2 -top-2 rounded-full bg-destructive px-1.5 text-xs text-destructive-foreground">{{ count }}</span>
     </Link>
 </template>

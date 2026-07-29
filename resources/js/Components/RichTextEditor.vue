@@ -35,13 +35,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="rounded border border-gray-300">
-        <div v-if="editor" class="flex flex-wrap gap-1 border-b bg-gray-50 p-1 text-sm">
-            <button type="button" class="rounded px-2 py-1 hover:bg-gray-200" :class="{ 'bg-gray-200': editor.isActive('bold') }" @click="editor.chain().focus().toggleBold().run()">B</button>
-            <button type="button" class="rounded px-2 py-1 italic hover:bg-gray-200" :class="{ 'bg-gray-200': editor.isActive('italic') }" @click="editor.chain().focus().toggleItalic().run()">i</button>
-            <button type="button" class="rounded px-2 py-1 hover:bg-gray-200" :class="{ 'bg-gray-200': editor.isActive('heading', { level: 2 }) }" @click="editor.chain().focus().toggleHeading({ level: 2 }).run()">H2</button>
-            <button type="button" class="rounded px-2 py-1 hover:bg-gray-200" :class="{ 'bg-gray-200': editor.isActive('bulletList') }" @click="editor.chain().focus().toggleBulletList().run()">• List</button>
-            <button type="button" class="rounded px-2 py-1 hover:bg-gray-200" :class="{ 'bg-gray-200': editor.isActive('orderedList') }" @click="editor.chain().focus().toggleOrderedList().run()">1. List</button>
+    <div class="rounded border border-input">
+        <div v-if="editor" class="flex flex-wrap gap-1 border-b bg-muted p-1 text-sm">
+            <button type="button" class="rounded px-2 py-1 hover:bg-muted" :class="{ 'bg-muted': editor.isActive('bold') }" @click="editor.chain().focus().toggleBold().run()">B</button>
+            <button type="button" class="rounded px-2 py-1 italic hover:bg-muted" :class="{ 'bg-muted': editor.isActive('italic') }" @click="editor.chain().focus().toggleItalic().run()">i</button>
+            <button type="button" class="rounded px-2 py-1 hover:bg-muted" :class="{ 'bg-muted': editor.isActive('heading', { level: 2 }) }" @click="editor.chain().focus().toggleHeading({ level: 2 }).run()">H2</button>
+            <button type="button" class="rounded px-2 py-1 hover:bg-muted" :class="{ 'bg-muted': editor.isActive('bulletList') }" @click="editor.chain().focus().toggleBulletList().run()">• List</button>
+            <button type="button" class="rounded px-2 py-1 hover:bg-muted" :class="{ 'bg-muted': editor.isActive('orderedList') }" @click="editor.chain().focus().toggleOrderedList().run()">1. List</button>
         </div>
         <EditorContent :editor="editor" class="prose max-w-none p-3 text-sm focus:outline-none" />
     </div>

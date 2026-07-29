@@ -8,18 +8,20 @@ const props = defineProps({
     },
 });
 
-// Full static class strings per status so Tailwind v4 keeps them.
+// Only live/positive states earn the success color and only problem states earn
+// destructive; everything else is neutral or the brand accent. Full static class
+// strings so Tailwind v4 keeps them.
 const STYLES = {
-    Active: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/25',
-    Completed: 'bg-violet-500/12 text-violet-700 ring-violet-500/25',
-    Dropped: 'bg-zinc-500/12 text-zinc-600 ring-zinc-500/20',
-    Suspended: 'bg-rose-500/12 text-rose-700 ring-rose-500/25',
-    Draft: 'bg-amber-500/15 text-amber-700 ring-amber-500/30',
-    Published: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/25',
-    Archived: 'bg-zinc-500/12 text-zinc-600 ring-zinc-500/20',
+    Active: 'bg-success/12 text-success ring-success/25',
+    Completed: 'bg-primary/10 text-primary ring-primary/20',
+    Dropped: 'bg-muted text-muted-foreground ring-border',
+    Suspended: 'bg-destructive/12 text-destructive ring-destructive/25',
+    Draft: 'bg-muted text-muted-foreground ring-border',
+    Published: 'bg-success/12 text-success ring-success/25',
+    Archived: 'bg-muted text-muted-foreground ring-border',
 };
 
-const fallback = 'bg-zinc-500/12 text-zinc-600 ring-zinc-500/20';
+const fallback = 'bg-muted text-muted-foreground ring-border';
 
 const classes = computed(() => STYLES[props.status] ?? fallback);
 </script>

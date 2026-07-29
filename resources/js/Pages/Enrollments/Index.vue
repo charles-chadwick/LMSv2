@@ -43,12 +43,12 @@ defineProps({
             v-if="enrollments.total === 0"
             class="rounded-2xl border border-dashed bg-card p-12 text-center"
         >
-            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600">
+            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <BookMarked class="size-6" />
             </div>
             <p class="mt-4 font-medium text-foreground">You haven't enrolled in any courses yet</p>
             <p class="mt-1 text-sm text-muted-foreground">Browse the catalog to find your first course.</p>
-            <Button as-child class="mt-5 bg-sky-600 text-white hover:bg-sky-700">
+            <Button as-child class="mt-5">
                 <Link :href="route('catalog.index')">Browse courses</Link>
             </Button>
         </div>
@@ -67,7 +67,7 @@ defineProps({
                         <TableCell>
                             <Link
                                 :href="route('catalog.show', enrollment.course_slug)"
-                                class="font-semibold text-foreground hover:text-sky-600 hover:underline"
+                                class="font-semibold text-foreground hover:text-primary hover:underline"
                             >
                                 {{ enrollment.course_title }}
                             </Link>

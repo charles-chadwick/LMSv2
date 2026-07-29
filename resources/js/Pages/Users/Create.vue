@@ -40,19 +40,19 @@ const submit = () => {
                         <div>
                             <label for="first_name" class="block text-sm font-medium">First name</label>
                             <Input id="first_name" v-model="form.first_name" class="mt-1" />
-                            <p v-if="form.errors.first_name" class="mt-1 text-sm text-red-600">{{ form.errors.first_name }}</p>
+                            <p v-if="form.errors.first_name" class="mt-1 text-sm text-destructive">{{ form.errors.first_name }}</p>
                         </div>
                         <div>
                             <label for="last_name" class="block text-sm font-medium">Last name</label>
                             <Input id="last_name" v-model="form.last_name" class="mt-1" />
-                            <p v-if="form.errors.last_name" class="mt-1 text-sm text-red-600">{{ form.errors.last_name }}</p>
+                            <p v-if="form.errors.last_name" class="mt-1 text-sm text-destructive">{{ form.errors.last_name }}</p>
                         </div>
                     </div>
 
                     <div>
                         <label for="email" class="block text-sm font-medium">Email</label>
                         <Input id="email" v-model="form.email" type="email" class="mt-1" />
-                        <p v-if="form.errors.email" class="mt-1 text-sm text-red-600">{{ form.errors.email }}</p>
+                        <p v-if="form.errors.email" class="mt-1 text-sm text-destructive">{{ form.errors.email }}</p>
                     </div>
 
                     <div v-if="canChooseRole">
@@ -66,7 +66,7 @@ const submit = () => {
                                 {{ option.label }}
                             </option>
                         </select>
-                        <p v-if="form.errors.role" class="mt-1 text-sm text-red-600">{{ form.errors.role }}</p>
+                        <p v-if="form.errors.role" class="mt-1 text-sm text-destructive">{{ form.errors.role }}</p>
                     </div>
 
                     <p class="text-sm text-muted-foreground">

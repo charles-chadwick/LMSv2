@@ -28,7 +28,7 @@ const isComplete = (lesson) => props.completed_lesson_ids.includes(lesson.id);
 
         <!-- Course hero -->
         <section
-            class="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-500 px-6 py-8 text-white shadow-lg sm:px-10 sm:py-10"
+            class="relative mb-6 overflow-hidden rounded-3xl bg-primary px-6 py-8 text-primary-foreground shadow-lg sm:px-10 sm:py-10"
         >
             <div class="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-white/10 blur-2xl" />
 
@@ -51,7 +51,7 @@ const isComplete = (lesson) => props.completed_lesson_ids.includes(lesson.id);
                     <UserHoverCard
                         :user="course.instructor"
                         size="sm"
-                        name-class="text-sm text-white/85"
+                        name-class="text-sm opacity-85"
                         class="mt-2"
                     />
                 </div>
@@ -60,7 +60,7 @@ const isComplete = (lesson) => props.completed_lesson_ids.includes(lesson.id);
                     <Button
                         v-if="can_learn && first_incomplete_lesson_slug"
                         as-child
-                        class="bg-white text-emerald-700 shadow-sm hover:bg-white/90"
+                        variant="secondary" class="shadow-sm"
                     >
                         <Link :href="route('lessons.show', [course.slug, first_incomplete_lesson_slug])">
                             <Play class="size-4" />
@@ -93,7 +93,7 @@ const isComplete = (lesson) => props.completed_lesson_ids.includes(lesson.id);
             <!-- Syllabus -->
             <div class="lg:col-span-2">
                 <div class="mb-3 flex items-center gap-2">
-                    <BookOpen class="size-5 text-emerald-600" />
+                    <BookOpen class="size-5 text-primary" />
                     <h2 class="font-display text-lg font-bold tracking-tight">Syllabus</h2>
                 </div>
 
@@ -108,7 +108,7 @@ const isComplete = (lesson) => props.completed_lesson_ids.includes(lesson.id);
                         class="overflow-hidden rounded-2xl border bg-card shadow-sm"
                     >
                         <div class="flex items-center gap-3 border-b bg-muted/40 px-5 py-3">
-                            <span class="flex size-7 items-center justify-center rounded-lg bg-emerald-500/15 text-xs font-bold text-emerald-600">
+                            <span class="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
                                 {{ index + 1 }}
                             </span>
                             <h3 class="font-semibold text-foreground">{{ module.title }}</h3>
@@ -119,12 +119,12 @@ const isComplete = (lesson) => props.completed_lesson_ids.includes(lesson.id);
                                 :key="lesson.id"
                                 class="flex items-center gap-3 px-5 py-2.5 text-sm"
                             >
-                                <CircleCheck v-if="isComplete(lesson)" class="size-4 shrink-0 text-emerald-600" />
+                                <CircleCheck v-if="isComplete(lesson)" class="size-4 shrink-0 text-success" />
                                 <Circle v-else class="size-4 shrink-0 text-muted-foreground/40" />
                                 <Link
                                     v-if="can_learn"
                                     :href="route('lessons.show', [course.slug, lesson.slug])"
-                                    class="font-medium text-foreground hover:text-emerald-600 hover:underline"
+                                    class="font-medium text-foreground hover:text-primary hover:underline"
                                 >
                                     {{ lesson.title }}
                                 </Link>

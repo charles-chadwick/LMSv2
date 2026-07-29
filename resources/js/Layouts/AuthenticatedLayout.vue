@@ -44,14 +44,14 @@ const navItems = computed(() => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-muted/30 text-foreground">
+    <div class="min-h-screen bg-background text-foreground">
         <nav class="sticky top-0 z-40 border-b bg-card/85 backdrop-blur-md">
-            <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+            <div class="mx-auto flex h-16 max-w-app items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
                 <!-- Brand + primary nav -->
                 <div class="flex items-center gap-1.5 sm:gap-6">
                     <Link :href="route('dashboard')" class="group flex items-center gap-2.5">
                         <span
-                            class="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 via-sky-500 to-emerald-500 text-sm font-bold text-white shadow-sm transition-transform group-hover:scale-105"
+                            class="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-sm transition-transform group-hover:scale-105"
                         >
                             L
                         </span>
@@ -106,7 +106,7 @@ const navItems = computed(() => {
                                     Messages
                                     <span
                                         v-if="unreadMessagesCount > 0"
-                                        class="ml-auto rounded-full bg-red-500 px-1.5 text-xs text-white"
+                                        class="ml-auto rounded-full bg-destructive px-1.5 text-xs text-destructive-foreground"
                                     >{{ unreadMessagesCount }}</span>
                                 </Link>
                             </DropdownMenuItem>
@@ -125,7 +125,7 @@ const navItems = computed(() => {
             <div class="h-0.5 w-full" :class="theme.accent" />
         </nav>
 
-        <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <main class="mx-auto max-w-app px-4 py-8 sm:px-6 lg:px-10">
             <slot />
         </main>
 

@@ -2,8 +2,9 @@ import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
 /**
- * Per-section color themes. Every value is a complete, static Tailwind class
- * string so the v4 compiler keeps them — never build these names dynamically.
+ * Sections no longer carry their own hue — the app uses one brand accent
+ * (`--primary`) plus neutrals, so a section only contributes its label. The
+ * shared style strings stay static so the Tailwind v4 compiler keeps them.
  *
  * @typedef {object} SectionTheme
  * @property {string} key
@@ -18,68 +19,25 @@ import { computed } from 'vue';
  * @property {string} hoverBorder Card hover border tint
  */
 
+/** Shared accent styling applied to every section. */
+const ACCENT = {
+    text: 'text-primary',
+    solid: 'bg-primary text-primary-foreground hover:bg-primary/90',
+    soft: 'bg-primary/10 text-primary',
+    ring: 'focus-visible:ring-ring',
+    accent: 'bg-primary',
+    gradient: 'from-primary to-primary/70',
+    icon: 'bg-primary/10 text-primary',
+    hoverBorder: 'hover:border-primary/40',
+};
+
 /** @type {Record<string, SectionTheme>} */
 const THEMES = {
-    home: {
-        key: 'home',
-        label: 'Home',
-        text: 'text-violet-600',
-        solid: 'bg-violet-600 text-white hover:bg-violet-700',
-        soft: 'bg-violet-500/10 text-violet-700',
-        ring: 'focus-visible:ring-violet-500',
-        accent: 'bg-violet-500',
-        gradient: 'from-violet-500 to-fuchsia-500',
-        icon: 'bg-violet-500/15 text-violet-600',
-        hoverBorder: 'hover:border-violet-300',
-    },
-    browse: {
-        key: 'browse',
-        label: 'Browse',
-        text: 'text-emerald-600',
-        solid: 'bg-emerald-600 text-white hover:bg-emerald-700',
-        soft: 'bg-emerald-500/10 text-emerald-700',
-        ring: 'focus-visible:ring-emerald-500',
-        accent: 'bg-emerald-500',
-        gradient: 'from-emerald-500 to-teal-500',
-        icon: 'bg-emerald-500/15 text-emerald-600',
-        hoverBorder: 'hover:border-emerald-300',
-    },
-    my: {
-        key: 'my',
-        label: 'My Courses',
-        text: 'text-sky-600',
-        solid: 'bg-sky-600 text-white hover:bg-sky-700',
-        soft: 'bg-sky-500/10 text-sky-700',
-        ring: 'focus-visible:ring-sky-500',
-        accent: 'bg-sky-500',
-        gradient: 'from-sky-500 to-indigo-500',
-        icon: 'bg-sky-500/15 text-sky-600',
-        hoverBorder: 'hover:border-sky-300',
-    },
-    manage: {
-        key: 'manage',
-        label: 'Courses',
-        text: 'text-amber-600',
-        solid: 'bg-amber-500 text-white hover:bg-amber-600',
-        soft: 'bg-amber-500/10 text-amber-700',
-        ring: 'focus-visible:ring-amber-500',
-        accent: 'bg-amber-500',
-        gradient: 'from-amber-500 to-orange-500',
-        icon: 'bg-amber-500/15 text-amber-600',
-        hoverBorder: 'hover:border-amber-300',
-    },
-    users: {
-        key: 'users',
-        label: 'Users',
-        text: 'text-rose-600',
-        solid: 'bg-rose-600 text-white hover:bg-rose-700',
-        soft: 'bg-rose-500/10 text-rose-700',
-        ring: 'focus-visible:ring-rose-500',
-        accent: 'bg-rose-500',
-        gradient: 'from-rose-500 to-pink-500',
-        icon: 'bg-rose-500/15 text-rose-600',
-        hoverBorder: 'hover:border-rose-300',
-    },
+    home: { key: 'home', label: 'Home', ...ACCENT },
+    browse: { key: 'browse', label: 'Browse', ...ACCENT },
+    my: { key: 'my', label: 'My Courses', ...ACCENT },
+    manage: { key: 'manage', label: 'Courses', ...ACCENT },
+    users: { key: 'users', label: 'Users', ...ACCENT },
 };
 
 /**

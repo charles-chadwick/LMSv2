@@ -35,9 +35,9 @@ const submit = () => {
                     v-model="form.email"
                     type="email"
                     required
-                    class="mt-1 block w-full rounded border-gray-300 shadow-sm"
+                    class="mt-1 block w-full rounded border-input shadow-sm"
                 />
-                <p v-if="form.errors.email" class="mt-1 text-sm text-red-600">{{ form.errors.email }}</p>
+                <p v-if="form.errors.email" class="mt-1 text-sm text-destructive">{{ form.errors.email }}</p>
             </div>
 
             <div>
@@ -48,9 +48,9 @@ const submit = () => {
                     type="password"
                     required
                     autofocus
-                    class="mt-1 block w-full rounded border-gray-300 shadow-sm"
+                    class="mt-1 block w-full rounded border-input shadow-sm"
                 />
-                <p v-if="form.errors.password" class="mt-1 text-sm text-red-600">{{ form.errors.password }}</p>
+                <p v-if="form.errors.password" class="mt-1 text-sm text-destructive">{{ form.errors.password }}</p>
             </div>
 
             <div>
@@ -60,7 +60,7 @@ const submit = () => {
                     v-model="form.password_confirmation"
                     type="password"
                     required
-                    class="mt-1 block w-full rounded border-gray-300 shadow-sm"
+                    class="mt-1 block w-full rounded border-input shadow-sm"
                 />
             </div>
 
@@ -68,7 +68,7 @@ const submit = () => {
                 <button
                     type="submit"
                     :disabled="form.processing"
-                    class="rounded bg-gray-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                    class="rounded bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
                 >
                     Reset password
                 </button>

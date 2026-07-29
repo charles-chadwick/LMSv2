@@ -16,18 +16,12 @@ const cards = computed(() => {
             description: 'Explore the catalog and enroll in something new.',
             routeName: 'catalog.index',
             icon: Compass,
-            iconClass: 'bg-emerald-500/15 text-emerald-600',
-            gradient: 'from-emerald-500 to-teal-500',
-            hover: 'hover:border-emerald-300',
         },
         {
             label: 'My courses',
             description: 'Pick up where you left off and track progress.',
             routeName: 'enrollments.index',
             icon: BookMarked,
-            iconClass: 'bg-sky-500/15 text-sky-600',
-            gradient: 'from-sky-500 to-indigo-500',
-            hover: 'hover:border-sky-300',
         },
     ];
 
@@ -37,9 +31,6 @@ const cards = computed(() => {
             description: 'Author curriculum, publish, and review rosters.',
             routeName: 'courses.index',
             icon: GraduationCap,
-            iconClass: 'bg-amber-500/15 text-amber-600',
-            gradient: 'from-amber-500 to-orange-500',
-            hover: 'hover:border-amber-300',
         });
     }
 
@@ -55,17 +46,17 @@ const firstName = computed(() => (user.value.name || '').split(' ')[0]);
 
         <!-- Hero -->
         <section
-            class="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600 via-violet-500 to-fuchsia-500 px-6 py-10 text-white shadow-lg sm:px-10 sm:py-14"
+            class="relative mb-8 overflow-hidden rounded-3xl bg-primary px-6 py-10 text-primary-foreground shadow-lg sm:px-10 sm:py-14"
         >
             <div class="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-white/10 blur-2xl" />
-            <div class="pointer-events-none absolute -bottom-24 -left-10 size-72 rounded-full bg-fuchsia-300/20 blur-3xl" />
+            <div class="pointer-events-none absolute -bottom-24 -left-10 size-72 rounded-full bg-white/5 blur-3xl" />
 
             <div class="relative">
-                <p class="text-sm font-semibold uppercase tracking-[0.16em] text-white/70">Dashboard</p>
+                <p class="text-sm font-semibold uppercase tracking-[0.16em] opacity-70">Dashboard</p>
                 <h1 class="mt-2 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
                     Welcome back, {{ firstName }} 👋
                 </h1>
-                <p class="mt-3 max-w-xl text-white/85">
+                <p class="mt-3 max-w-xl opacity-85">
                     You're signed in as
                     <span class="font-semibold capitalize">{{ roles.join(', ') || 'no role' }}</span>.
                     Here's where to head next.
@@ -79,14 +70,12 @@ const firstName = computed(() => (user.value.name || '').split(' ')[0]);
                 v-for="card in cards"
                 :key="card.routeName"
                 :href="route(card.routeName)"
-                class="group relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
-                :class="card.hover"
+                class="group relative overflow-hidden rounded-2xl border bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
             >
                 <div
-                    class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r"
-                    :class="card.gradient"
+                    class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary opacity-0 transition-opacity group-hover:opacity-100"
                 />
-                <div class="flex size-12 items-center justify-center rounded-xl" :class="card.iconClass">
+                <div class="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <component :is="card.icon" class="size-6" :stroke-width="2.25" />
                 </div>
                 <h2 class="mt-4 font-display text-lg font-bold tracking-tight">{{ card.label }}</h2>

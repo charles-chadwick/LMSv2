@@ -112,13 +112,13 @@ const persistLessonOrder = (module) => {
             <template #item="{ element: module }">
                 <div class="rounded border p-4">
                     <div class="mb-3 flex items-center gap-2">
-                        <span class="module-handle cursor-move text-gray-400">⠿</span>
+                        <span class="module-handle cursor-move text-muted-foreground">⠿</span>
                         <input
                             v-model="module.title"
-                            class="flex-1 rounded border-gray-300 text-sm font-medium"
+                            class="flex-1 rounded border-input text-sm font-medium"
                             @blur="updateModule(module)"
                         />
-                        <button type="button" class="text-sm text-red-600 hover:underline" @click="deleteModule(module)">
+                        <button type="button" class="text-sm text-destructive hover:underline" @click="deleteModule(module)">
                             Delete
                         </button>
                     </div>
@@ -131,23 +131,23 @@ const persistLessonOrder = (module) => {
                         @end="persistLessonOrder(module)"
                     >
                         <template #item="{ element: lesson }">
-                            <div class="rounded bg-gray-50 p-3">
+                            <div class="rounded bg-muted p-3">
                                 <div class="flex items-center gap-2">
-                                    <span class="lesson-handle cursor-move text-gray-400">⠿</span>
+                                    <span class="lesson-handle cursor-move text-muted-foreground">⠿</span>
                                     <input
                                         v-model="lesson.title"
-                                        class="flex-1 rounded border-gray-300 text-sm"
+                                        class="flex-1 rounded border-input text-sm"
                                         @blur="updateLesson(lesson)"
                                     />
                                     <input
                                         v-model.number="lesson.duration_minutes"
                                         type="number"
                                         min="0"
-                                        class="w-20 rounded border-gray-300 text-sm"
+                                        class="w-20 rounded border-input text-sm"
                                         placeholder="min"
                                         @blur="updateLesson(lesson)"
                                     />
-                                    <button type="button" class="text-sm text-red-600 hover:underline" @click="deleteLesson(lesson)">
+                                    <button type="button" class="text-sm text-destructive hover:underline" @click="deleteLesson(lesson)">
                                         Delete
                                     </button>
                                 </div>

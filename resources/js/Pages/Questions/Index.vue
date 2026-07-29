@@ -51,7 +51,7 @@ const destroy = async (question) => {
                         Back to tests
                     </Link>
                 </Button>
-                <Button as-child class="bg-amber-500 text-white hover:bg-amber-600">
+                <Button as-child>
                     <Link :href="route('questions.create', test.id)">
                         <Plus class="size-4" />
                         New question
@@ -64,7 +64,7 @@ const destroy = async (question) => {
             v-if="questions.length === 0"
             class="rounded-2xl border border-dashed bg-card p-12 text-center"
         >
-            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600">
+            <div class="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <ListChecks class="size-6" />
             </div>
             <p class="mt-4 font-medium text-foreground">No questions yet</p>
